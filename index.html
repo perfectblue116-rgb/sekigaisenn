@@ -9,16 +9,17 @@
 :root{--bg:#fff;--fg:#1d2433;--mu:#5b6478;--cd:#f3f5f9;--ln:#d5dbe6;--ac:#c2410c;--ok:#15803d;--ng:#b91c1c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#14171f;--fg:#e8ebf2;--mu:#98a1b5;--cd:#1e2330;--ln:#323a4d;--ac:#fb923c;--ok:#4ade80;--ng:#f87171;color-scheme:dark}}
 :root[data-theme=dark]{--bg:#14171f;--fg:#e8ebf2;--mu:#98a1b5;--cd:#1e2330;--ln:#323a4d;--ac:#fb923c;--ok:#4ade80;--ng:#f87171;color-scheme:dark}
-html{scroll-padding-top:60px}
+html{scroll-padding-top:44px}
 body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.7 system-ui,"Hiragino Sans","Noto Sans JP",sans-serif}
-header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);border-bottom:1px solid var(--ln);z-index:5}
-nav{display:flex;gap:4px;padding:8px;overflow-x:auto}
-nav button{flex:1;white-space:nowrap;padding:8px 10px;border:1px solid var(--ln);background:var(--cd);color:var(--fg);border-radius:8px;font:inherit;cursor:pointer}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);border-bottom:1px solid var(--ln);z-index:5;display:flex;align-items:center;gap:4px;padding-right:6px}
+nav{display:flex;gap:3px;padding:4px 6px;overflow-x:auto;flex:1;min-width:0}
+nav button{flex:1;white-space:nowrap;padding:3px 8px;border:1px solid var(--ln);background:var(--cd);color:var(--fg);border-radius:6px;font:inherit;font-size:13px;line-height:1.4;cursor:pointer}
+#rt{flex:none;font-size:12px;line-height:1.2;font-weight:600;color:var(--mu);white-space:nowrap;text-align:center;border:1px solid var(--ln);border-radius:6px;padding:2px 6px}#rt.g{color:var(--ok);border-color:var(--ok)}#rt.r{color:var(--ng);border-color:var(--ng)}
 nav button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
 main{max-width:760px;margin:0 auto;padding:12px}
 .tab{display:none}.tab.on{display:block}
 h2{font-size:17px;margin:20px 0 6px;border-left:4px solid var(--ac);padding-left:8px}
-.sec{background:var(--cd);border-radius:10px;padding:4px 12px 10px;margin:12px 0;scroll-margin-top:60px}
+.sec{background:var(--cd);border-radius:10px;padding:4px 12px 10px;margin:12px 0;scroll-margin-top:44px}
 .sec.hl{outline:3px solid var(--ac)}
 .sec ul{margin:4px 0;padding-left:20px}
 .rel{font-size:12px;color:var(--mu)}
@@ -35,7 +36,7 @@ button.b{cursor:pointer;background:var(--ac);color:#fff;border-color:var(--ac)}
 .f{color:var(--mu);font-size:13px}
 table.hide td:nth-child(2){color:transparent;background:var(--cd);cursor:pointer}table.hide td.sh{color:var(--fg)}
 </style></head><body>
-<header><nav id="nv"></nav></header>
+<header><nav id="nv"></nav><div id="rt">正答率 --</div></header>
 <main>
 <section class="tab on" id="t0"></section>
 <section class="tab" id="t1"></section>
@@ -153,7 +154,7 @@ function mock(){var by={c:[],w:[],n:[]};Q.forEach(function(q,i){by[q.k].push(i)}
 function fw(){Q.forEach(function(q,i){$("q"+i).style.display=done[i]===1?"none":""})}
 $("t1").insertAdjacentHTML("afterbegin",`<button class="b" onclick="document.querySelector('#t1 table').classList.toggle('hide')">答えを隠す/表示(タップで1項目ずつ表示)</button>`);
 document.querySelectorAll("#t1 td:nth-child(2)").forEach(function(td){td.onclick=function(){td.classList.toggle("sh")}});
-function sc(){var n=Object.keys(done).length,o=0;for(var k in done)o+=done[k];$("sc").textContent="　正解 "+o+" / 回答 "+n+" / 全"+tot+"問"}
+function sc(){var n=Object.keys(done).length,o=0;for(var k in done)o+=done[k];var p=n?Math.round(o/n*100):null;$("sc").textContent="　正解 "+o+" / 回答 "+n+" / 全"+tot+"問"+(n?" / 正答率 "+p+"%":"");var b=$("rt");b.innerHTML=n?"正答率 "+p+"%<br><span style=\"font-weight:400\">"+o+"/"+n+"問</span>":"正答率 --";b.className=n?(p>=70?"g":p<50?"r":""):""}
 function ch(i,j,b){var q=Q[i],bs=b.parentNode.querySelectorAll(".o");bs.forEach(function(x,k){x.disabled=true;if(k==q.a)x.classList.add("ok")});if(j!=q.a)b.classList.add("ng");done[i]=j==q.a?1:0;sv();$("x"+i).classList.add("on");$("x"+i).innerHTML=(j==q.a?"○ 正解。":"× 不正解。")+q.e+(q.f||"");sc()}
 function nm(i){var q=Q[i],v=parseFloat($("n"+i).value);if(isNaN(v))return;var ok=Math.abs(v-q.a)<=(q.tol||0.011);done[i]=ok?1:0;sv();var x=$("x"+i);x.classList.add("on");x.innerHTML=(ok?"○ 正解。":"× 不正解。")+"答え:"+q.a+q.u+"。解説は「関連する要点・解説」を参照。"+(q.f||"");sc()}
 sc();
